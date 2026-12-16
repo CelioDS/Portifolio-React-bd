@@ -1,19 +1,11 @@
-import { memo } from "react";
-import {
-  BsGithub,
-  BsBoxArrowUpRight,
-  BsHandThumbsUp,
-  BsHandThumbsUpFill,
-  BsBriefcase,
-  BsStarFill,
-} from "react-icons/bs";
+import { memo, useState } from "react";
+import { BsGithub, BsArrowUpRight, BsHeart, BsHeartFill, BsLock } from "react-icons/bs";
 import style from "./ProjetoCard.module.css";
 
 const textoCurtidas = (curtidas, curtiu) => {
-  if (!curtiu) return `${curtidas} ${curtidas === 1 ? "curtida" : "curtidas"}`;
+  if (!curtiu) return String(curtidas);
   const outros = curtidas - 1;
-  if (outros <= 0) return "Você curtiu";
-  return `Você e mais ${outros} ${outros === 1 ? "pessoa" : "pessoas"}`;
+  return outros <= 0 ? "Você" : `Você + ${outros}`;
 };
 
 const listarTecnologias = (tecnologias) =>
@@ -23,7 +15,17 @@ const listarTecnologias = (tecnologias) =>
     .map((t) => t.trim())
     .filter(Boolean);
 
+// Iniciais ignorando "de", "e", "da"... (ex.: "Plataforma de Forecast" -> "PF")
+const iniciais = (nome = "") =>
+  nome
+    .split(" ")
+    .filter((p) => p.length > 2)
+    .slice(0, 2)
+    .map((p) => p[0].toUpperCase())
+    .join("");
+
 function ProjetoCard({ projeto, curtiu, onCurtir }) {
+  const [imgErro, setImgErro] = useState(false);
   const { id, nome, descricao, tecnologias, imagem, site, repositorio, curtidas, categoria, destaque } =
     projeto;
   const profissional = projeto.tipo === "profissional";
@@ -32,43 +34,25 @@ function ProjetoCard({ projeto, curtiu, onCurtir }) {
   const temRepo = Boolean(repositorio?.trim());
 
   return (
-    <article className={`${style.card} ${profissional ? style.profissional : ""}`}>
+    <article className={style.card}>
       <div className={style.capa}>
-        {imagem?.trim() ? (
-          <img src={imagem} alt={`Interface do projeto ${nome}`} loading="lazy" />
+        {imagem?.trim() && !imgErro ? (
+          <img
+            src={imagem}
+            alt={`Interface do projeto ${nome}`}
+            loading="lazy"
+            onError={() => setImgErro(true)}
+          />
         ) : (
           <div className={style.capaVazia} aria-hidden="true">
-            <BsBriefcase />
-            <span>{listaTec.slice(0, 3).join(" · ")}</span>
+            <span>{iniciais(nome)}</span>
           </div>
         )}
-
-        <div className={style.selos}>
-          <span className={style.categoria}>{categoria}</span>
-          {destaque && (
-            <span className={style.destaque}>
-              <BsStarFill /> Destaque
-            </span>
-          )}
-        </div>
-
-        {(temSite || temRepo) && (
-          <div className={style.overlay}>
-            {temSite && (
-              <a href={site} target="_blank" rel="noopener noreferrer" title="Abrir projeto online">
-                <BsBoxArrowUpRight /> Ver online
-              </a>
-            )}
-            {temRepo && (
-              <a href={repositorio} target="_blank" rel="noopener noreferrer" title="Ver código no GitHub">
-                <BsGithub /> Código
-              </a>
-            )}
-          </div>
-        )}
+        {destaque && <span className={style.destaque}>Destaque</span>}
       </div>
 
       <div className={style.corpo}>
+        <span className={style.categoria}>{categoria}</span>
         <h2>{nome}</h2>
         <p className={style.descricao}>{descricao}</p>
 
@@ -77,39 +61,47 @@ function ProjetoCard({ projeto, curtiu, onCurtir }) {
             <li key={tec}>{tec}</li>
           ))}
         </ul>
-
-        {profissional ? (
-          <p className={style.interno}>Projeto interno — código e acesso restritos à empresa.</p>
-        ) : (
-          <div className={style.links}>
-            {temSite && (
-              <a href={site} target="_blank" rel="noopener noreferrer">
-                <BsBoxArrowUpRight /> Ver online
-              </a>
-            )}
-            {temRepo && (
-              <a href={repositorio} target="_blank" rel="noopener noreferrer">
-                <BsGithub /> Código
-              </a>
-            )}
-          </div>
-        )}
       </div>
 
       <footer className={style.rodape}>
+        <div className={style.links}>
+          {profissional ? (
+            <span className={style.interno}>
+              <BsLock /> Projeto interno
+            </span>
+          ) : (
+            <>
+              {temSite && (
+                <a href={site} target="_blank" rel="noopener noreferrer" className={style.linkPrincipal}>
+                  Ver online <BsArrowUpRight />
+                </a>
+              )}
+              {temRepo && (
+                <a
+                  href={repositorio}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={style.linkIcone}
+                  aria-label={`Código de ${nome} no GitHub`}
+                  title="Código no GitHub"
+                >
+                  <BsGithub />
+                </a>
+              )}
+            </>
+          )}
+        </div>
+
         <button
           type="button"
           className={`${style.btnCurtir} ${curtiu ? style.ativo : ""}`}
           aria-pressed={curtiu}
-          aria-label={curtiu ? "Descurtir" : "Curtir"}
+          aria-label={curtiu ? "Descurtir projeto" : "Curtir projeto"}
           onClick={() => onCurtir(id)}
         >
-          {curtiu ? <BsHandThumbsUpFill /> : <BsHandThumbsUp />}
-          {curtiu ? "Curtiu" : "Curtir"}
+          {curtiu ? <BsHeartFill /> : <BsHeart />}
+          <span aria-live="polite">{textoCurtidas(Number(curtidas) || 0, curtiu)}</span>
         </button>
-        <span className={`${style.contador} ${curtiu ? style.ativoTexto : ""}`} aria-live="polite">
-          {textoCurtidas(Number(curtidas) || 0, curtiu)}
-        </span>
       </footer>
     </article>
   );

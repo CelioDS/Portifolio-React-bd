@@ -1,20 +1,21 @@
 /* Substitua (ou mescle) o seu src/index.css por este arquivo */
 :root {
-  --cor30: #07083b;          /* azul-marinho (principal) */
-  --cor30-claro: #14166a;
-  --cor60: #b98639;          /* dourado (destaque) */
+  /* paleta clean */
+  --cor30: #0f1020;          /* quase preto azulado (texto forte / botões) */
+  --cor30-claro: #1d1f3a;
+  --cor60: #b98639;          /* dourado – só como acento */
   --cor60-claro: #d4a65c;
-  --corH1: #1c1d2b;
-  --corP: #5b5d70;
-  --corBorder: #e4e5ee;
-  --corFundo: #f5f6fa;
+  --corH1: #0f1020;
+  --corP: #6b6e80;
+  --corBorder: #ececf1;
+  --corFundo: #fafafb;
   --corCard: #ffffff;
-  --sombra: 0 10px 30px rgba(7, 8, 59, 0.08);
-  --sombraHover: 0 16px 40px rgba(7, 8, 59, 0.16);
-  --raio: 14px;
+  --sombra: 0 1px 2px rgba(15, 16, 32, 0.04);
+  --sombraHover: 0 12px 32px -12px rgba(15, 16, 32, 0.18);
+  --raio: 16px;
   --heightNavBar: 68px;
-  --larguraMax: 1180px;
-  --transicao: 0.25s ease;
+  --larguraMax: 1120px;
+  --transicao: 0.2s ease;
 }
 
 *,
@@ -30,10 +31,11 @@ html {
 }
 
 body {
-  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   background: var(--corFundo);
   color: var(--corH1);
   line-height: 1.6;
+  letter-spacing: -0.005em;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -63,4 +65,15 @@ a {
     animation: none !important;
     transition: none !important;
   }
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+::selection {
+  background: rgba(185, 134, 57, 0.2);
 }

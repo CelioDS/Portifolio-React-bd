@@ -2,9 +2,9 @@ import { useEffect } from "react";
 
 export default function RenameTitle({ initialTitle }) {
   useEffect(() => {
-    //define titulo da pagina
+    // define o título da página
     document.title = initialTitle;
   }, [initialTitle]);
 
-  return null; // O componente não renderiza nada na tela
+  return null; // o componente não renderiza nada na tela
 }
