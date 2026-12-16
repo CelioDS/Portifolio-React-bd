@@ -1,0 +1,66 @@
+/* Substitua (ou mescle) o seu src/index.css por este arquivo */
+:root {
+  --cor30: #07083b;          /* azul-marinho (principal) */
+  --cor30-claro: #14166a;
+  --cor60: #b98639;          /* dourado (destaque) */
+  --cor60-claro: #d4a65c;
+  --corH1: #1c1d2b;
+  --corP: #5b5d70;
+  --corBorder: #e4e5ee;
+  --corFundo: #f5f6fa;
+  --corCard: #ffffff;
+  --sombra: 0 10px 30px rgba(7, 8, 59, 0.08);
+  --sombraHover: 0 16px 40px rgba(7, 8, 59, 0.16);
+  --raio: 14px;
+  --heightNavBar: 68px;
+  --larguraMax: 1180px;
+  --transicao: 0.25s ease;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  background: var(--corFundo);
+  color: var(--corH1);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cor60);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

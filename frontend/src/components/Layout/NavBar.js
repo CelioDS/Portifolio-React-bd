@@ -1,134 +1,68 @@
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { NavLink, useLocation } from "react-router-dom";
 import { BsList, BsXLg } from "react-icons/bs";
-
-import { useEffect, useState, useCallback } from "react";
-
-import styleExt from "./NavBar.module.css";
-import CheckMobile from "../Tools/CheckMobile.js";
 import LinkButton from "../Item-Layout/LinkButton";
+import style from "./NavBar.module.css";
+
+const LINKS = [
+  { to: "/", label: "Home" },
+  { to: "/Projetos", label: "Projetos" },
+];
 
 export default function NavBar() {
-  const checkMobile = useCallback(CheckMobile, []);
-  const isMobile = checkMobile();
+  const [aberto, setAberto] = useState(false);
+  const [rolou, setRolou] = useState(false);
+  const { pathname } = useLocation();
 
-  const sizeBtn = 36;
-  const colorBtn = "#b98639";
-  
-  const [iconMenu, setIconMenu] = useState(<BsList color={colorBtn} size={sizeBtn} />);
-  const [menuUp, setMenuUp] = useState(false);
-  const [menuDown, setMenuDown] = useState(null);
-  const [MenuOpen, setMenuOpen] = useState(false);
-  const [linkAtivo, setLinkAtivo] = useState("Home");
+  // Fecha o menu ao trocar de página
+  useEffect(() => setAberto(false), [pathname]);
 
-
-  function openMenu(linkclick) {
-    // Inverte o valor de MenuOpen
-    setMenuOpen((prevState) => !prevState);
-
-    setMenuUp(!menuUp);
-
-    if (menuDown !== null) {
-      // Inverte o valor de menuDown
-      setMenuDown((prevState) => !prevState);
-    } else {
-      setMenuDown(false);
-    }
-    
-
-    setLinkAtivo(linkclick);
-  }
-  // Sempre que isMobile mudar, reajusta o estado
+  // Sombra na navbar ao rolar
   useEffect(() => {
-    if (!isMobile) {
-      setMenuOpen(false);
-      setMenuUp(null);
-      setMenuDown(null);
-    }
-  }, [isMobile]);
-
-  useEffect(() => {
-    if (!MenuOpen) {
-      setTimeout(() => {
-        setIconMenu(<BsList color={colorBtn} size={sizeBtn} />);
-      }, 1000);
-    } else {
-      setIconMenu(<BsXLg color={colorBtn} size={sizeBtn} />);
-    }
-  }, [MenuOpen]);
-
-  useEffect(() => {
-    // Criando o MutationObserver
-    const observer = new MutationObserver((mutationsList) => {
-      for (const mutation of mutationsList) {
-        if (
-          mutation.type === "childList" &&
-          mutation.target === document.querySelector("title")
-        ) {
-          setLinkAtivo(mutation.target.textContent.split(" ")[2]);
-        }
-       
-      }
-    });
-
-    // Observando mudanças no nó do título
-    observer.observe(document.querySelector("title"), {
-      subtree: true,
-      characterData: true,
-      childList: true,
-    });
-
-    // Função de limpeza para desconectar o MutationObserver ao desmontar o componente
-    return () => {
-      observer.disconnect();
-    };
+    const onScroll = () => setRolou(window.scrollY > 10);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  return (
-    <main className={styleExt.main}>
-      <nav>
-        <LinkButton
-          to="/"
-          text={"C&Lio"}
-          extStyle={true}
-          className={styleExt.logo}
-        />
-        {isMobile && (
-          <button
-            title="botão menu"
-            className={`${styleExt.MenuBtn}
-          ${menuUp ? styleExt.btnOpen : ""} 
-          ${menuUp ? "" : styleExt.btnClose}`}
-            onClick={() => openMenu(linkAtivo)}
-          >
-            {iconMenu}
-          </button>
-        )}
+  // Fecha com ESC
+  useEffect(() => {
+    if (!aberto) return;
+    const onKey = (e) => e.key === "Escape" && setAberto(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [aberto]);
 
-        <ul
-          className={`
-               ${styleExt.menuMobile}
-               ${menuUp ? styleExt.openMenu : null}
-               ${!menuDown ? null : styleExt.closeMenu}
-           `}
+  return (
+    <header className={`${style.main} ${rolou ? style.rolou : ""}`}>
+      <nav className={style.nav} aria-label="Menu principal">
+        <LinkButton to="/" text="C&Lio" variant="ghost" className={style.logo} />
+
+        <button
+          type="button"
+          className={style.menuBtn}
+          aria-label={aberto ? "Fechar menu" : "Abrir menu"}
+          aria-expanded={aberto}
+          aria-controls="menu-principal"
+          onClick={() => setAberto((v) => !v)}
         >
-          <Link
-            onClick={openMenu}
-            style={linkAtivo === "Home" ? {borderBottom: "1px solid #b98639" } : {}}
-            to="/"
-          >
-            Home
-          </Link>
-          
-          <Link
-            onClick={openMenu}
-            style={linkAtivo === "Projetos" ? { borderBottom: "1px solid  #b98639" } : {}}
-            to="/Projetos"
-          >
-            Projetos
-          </Link>
-          
+          {aberto ? <BsXLg size={26} /> : <BsList size={30} />}
+        </button>
+
+        <ul id="menu-principal" className={`${style.links} ${aberto ? style.aberto : ""}`}>
+          {LINKS.map(({ to, label }) => (
+            <li key={to}>
+              <NavLink
+                to={to}
+                end={to === "/"}
+                className={({ isActive }) => (isActive ? style.ativo : undefined)}
+              >
+                {label}
+              </NavLink>
+            </li>
+          ))}
         </ul>
       </nav>
-    </main>
+    </header>
   );
 }

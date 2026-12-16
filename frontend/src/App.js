@@ -2,8 +2,8 @@ import "./App.css";
 import { Outlet } from "react-router-dom";
 import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer } from "react-toastify";
-import Footer from "./components/Layout/Footer";
-import NavBar from "./components/Layout/NavBar";
+import Footer from "./components/Layout/Footer.js";
+import NavBar from "./components/Layout/NavBar.js";
 
 function App() {
   return (

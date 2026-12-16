@@ -1,8 +1,19 @@
 import { Link } from "react-router-dom";
-import styleExterno from "./LinkButton.style.css"
+import style from "./LinkButton.module.css";
 
-export default function LinkButton({to,text, onClick}){
-    return (
-            <Link to={to} title={text} className={styleExterno ? "" : styleExterno.main} onClick={onClick}>{text}</Link>
-    )
+/**
+ * variant: "primary" | "outline" | "ghost"
+ */
+export default function LinkButton({ to, text, onClick, variant = "primary", className = "", children }) {
+  return (
+    <Link
+      to={to}
+      title={text}
+      onClick={onClick}
+      className={`${style.btn} ${style[variant] || ""} ${className}`}
+    >
+      {children}
+      {text}
+    </Link>
+  );
 }

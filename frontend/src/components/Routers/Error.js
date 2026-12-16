@@ -1,33 +1,14 @@
-import styleExt from "./Error.module.css";
-
-const styleInterna = {
-    container: {
-      display: "flex",
-      justifyContent: "center",
-      flexDirection: "column",
-      alignItems: "center",
-      height: "100vh",
-      backgroundColor: "#f1f1f1",
-    },
-    title: {
-      fontSize: "48px",
-      color: "#333",
-    },
-};
+import LinkButton from "../Item-Layout/LinkButton";
+import RenameTitle from "../Tools/RenameTitle";
+import style from "./Error.module.css";
 
 export default function Error() {
   return (
-    <main style={styleInterna.container}>
-      <h1 style={styleInterna.title} className={styleExt.titles}>
-        ERROR 404
-      </h1>
-      <a
-        href="https://celiotech.netlify.app/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Criado e desenvolvido por <span>C&Lio</span>
-      </a>
+    <main className={style.main}>
+      <RenameTitle initialTitle={"C&Lio - Erro"} />
+      <h1 className={style.codigo}>404</h1>
+      <p>Ops! A página que você procura não existe.</p>
+      <LinkButton to="/" text="Voltar para o início" />
     </main>
   );
 }

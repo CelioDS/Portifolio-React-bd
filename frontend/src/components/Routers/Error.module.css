@@ -1,18 +1,29 @@
-@keyframes Efeito {
-  from {
-    opacity: 0;
-    transform: translateY(-50px);
-  }
-  50%{
-    opacity: 1;
-    transform: translateY(0);
-  }
-  to{
-    opacity: 0;
-    transform: translateY(-50px);
-  }
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 70vh;
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--corP);
 }
 
-.titles {
-  animation: Efeito 1s linear infinite;
+.codigo {
+  font-size: clamp(80px, 18vw, 160px);
+  line-height: 1;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--cor30), var(--cor60));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: flutuar 3s ease-in-out infinite;
+}
+
+@keyframes flutuar {
+  50% {
+    transform: translateY(-12px);
+  }
 }
